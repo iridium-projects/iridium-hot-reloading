@@ -13,12 +13,23 @@ import cc.asylum.iridium.web.webserver.WebServer;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
+/**
+ * Redefines loaded classes from their compiled bytecode using the
+ * instrumentation API.
+ */
 @Slf4j
 @RequiredArgsConstructor
 public class Reloader {
 
   private final Instrumentation instrumentation;
 
+  /**
+   * Reloads a single class from its class file.
+   *
+   * @param classFile the compiled class file to read
+   * @param binaryName the binary name of the class to redefine
+   * @return a successful result once the class has been reloaded
+   */
   public Result<Unit, Exception> reload(final Path classFile, final String binaryName) {
     return Result.of(() -> {
       final Class<?> clazz = Class.forName(binaryName);

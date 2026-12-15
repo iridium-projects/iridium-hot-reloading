@@ -8,16 +8,31 @@ import cc.asylum.iridium.reloading.watcher.ClassWatcher;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 
+/**
+ * Java agent that watches compiled classes and redefines them at runtime.
+ */
 @Slf4j
 @RequiredArgsConstructor
 public final class HotReloadingAgent {
 
   private final Instrumentation instrumentation;
 
+  /**
+   * Agent entry point invoked when attached at JVM startup.
+   *
+   * @param args the directory to watch, or {@code null} for the default
+   * @param instrumentation the instrumentation service used to redefine classes
+   */
   public static void premain(final String args, final Instrumentation instrumentation) {
     new HotReloadingAgent(instrumentation).start(args);
   }
 
+  /**
+   * Agent entry point invoked when attached to a running JVM.
+   *
+   * @param args the directory to watch, or {@code null} for the default
+   * @param instrumentation the instrumentation service used to redefine classes
+   */
   public static void agentmain(final String args, final Instrumentation instrumentation) {
     new HotReloadingAgent(instrumentation).start(args);
   }

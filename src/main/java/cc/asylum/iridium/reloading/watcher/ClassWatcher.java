@@ -21,6 +21,9 @@ import static java.nio.file.StandardWatchEventKinds.ENTRY_CREATE;
 import static java.nio.file.StandardWatchEventKinds.ENTRY_DELETE;
 import static java.nio.file.StandardWatchEventKinds.ENTRY_MODIFY;
 
+/**
+ * Watches a directory tree for changed class files and triggers reloads.
+ */
 @Slf4j
 @RequiredArgsConstructor
 public final class ClassWatcher implements Runnable {
@@ -29,6 +32,9 @@ public final class ClassWatcher implements Runnable {
   private final Reloader reloader;
   private final Map<String, Long> seen = new ConcurrentHashMap<>();
 
+  /**
+   * Starts watching for class file changes, blocking until interrupted.
+   */
   @Override
   public void run() {
     Result.of(this::watch).ifErr(exception -> {
